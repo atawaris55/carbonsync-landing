@@ -12,6 +12,7 @@
   html {
     scrollbar-width: none;
     -ms-overflow-style: none;
+    scroll-behavior: smooth;
   }
 
   html::-webkit-scrollbar {
@@ -20,16 +21,181 @@
 
   body {
     font-family: 'Inter', sans-serif;
-    background-color: #f8f9f5;
-    color: #1a3a28;
+    background-color: #FFFFFF;
+    color: #334155;
     line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    line-height: 1.2;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: #0F172A;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(15, 41, 33, 0.08);
+    color: #0F172A;
+  }
+}
+
+@layer components {
+  /* ─── Premium Clean Card ─── */
+  .glass-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 41, 33, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 41, 33, 0.04);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-card:hover {
+    background: #FFFFFF;
+    border-color: rgba(15, 41, 33, 0.16);
+    box-shadow: 0 4px 12px rgba(15, 41, 33, 0.05);
+  }
+
+  /* ─── Premium Muted Accent Text (instead of gradient) ─── */
+  .gradient-text {
+    color: #0F2921;
+    background: none;
+    -webkit-background-clip: initial;
+    -webkit-text-fill-color: initial;
+    background-clip: initial;
+  }
+
+  /* ─── Buttons ─── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #0F2921;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.875rem;
+    border: 1px solid #0F2921;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+
+  .btn-primary:hover {
+    background: #1C4438;
+    border-color: #1C4438;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    color: #334155;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.875rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+
+  .btn-secondary:hover {
+    background: #F8FAF9;
+    border-color: #CBD5E1;
+    color: #0F2921;
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  /* ─── Section Spacing ─── */
+  .section-spacing {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  @media (min-width: 768px) {
+    .section-spacing {
+      padding-top: 112px;
+      padding-bottom: 112px;
+    }
+  }
+
+  /* ─── Container ─── */
+  .container-max {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-max {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  /* ─── Section Label ─── */
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #2E7D5C;
+    margin-bottom: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 1px;
+    background: #2E7D5C;
+  }
+
+  /* ─── Section Title ─── */
+  .section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 600;
+    color: #0F172A;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  /* ─── Dot Grid Background ─── */
+  .dot-grid {
+    background-image: radial-gradient(rgba(15, 41, 33, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* ─── Ambient Glow Orbs (Removed for premium clean feel) ─── */
+  .glow-orb-cyan {
+    display: none;
+  }
+
+  .glow-orb-green {
+    display: none;
   }
 }

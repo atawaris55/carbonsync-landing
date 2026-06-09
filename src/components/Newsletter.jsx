@@ -2,36 +2,34 @@ import { motion } from 'framer-motion';
 import { Send } from 'lucide-react';
 
 const Newsletter = () => (
-  <section className="relative overflow-hidden py-[60px] px-[5%] text-white">
-    <div className="absolute inset-0 z-0">
-      <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&q=80&w=1920" alt="" className="w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/80 to-forest-deep/75" />
-    </div>
+  <section className="relative overflow-hidden section-spacing px-6 md:px-8 bg-bg-secondary">
     <motion.div
-      className="max-w-[700px] mx-auto text-center relative z-10"
-      initial={{ opacity: 0, y: 30 }}
+      className="max-w-[700px] text-left relative z-10"
+      initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
+      transition={{ duration: 0.4 }}
     >
-      <h2 className="font-heading text-[clamp(2rem,3.5vw,3rem)] font-extrabold text-white mb-4">
+      <h2 className="section-title">
         Stay Ahead on Sustainability
       </h2>
-      <p className="text-base text-white/70 leading-relaxed max-w-[600px] mx-auto mb-6">
+      <p className="text-xs md:text-sm text-text-secondary leading-relaxed max-w-[560px] mb-6">
         Get weekly insights on carbon regulations, ESG trends, and platform updates.
       </p>
-      <form className="flex justify-center gap-3 max-w-[520px] mx-auto max-sm:flex-col"
+      <form className="flex gap-3 max-w-[520px] max-sm:flex-col"
         onSubmit={(e) => e.preventDefault()}
       >
         <input
           type="email"
           placeholder="Enter your work email"
           required
-          className="flex-1 px-5 py-3.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md text-white font-body text-base outline-none transition-all placeholder:text-white/50 focus:border-eco-green focus:shadow-[0_0_0_4px_rgba(76,175,80,0.2)]"
+          className="flex-1 px-4 py-2.5 rounded border border-slate-200 bg-white text-text-primary text-xs outline-none transition-all placeholder:text-text-muted/50 focus:border-primary-green"
         />
-        <button type="submit" className="bg-eco-green text-white border-none rounded-full font-bold text-base px-7 py-3.5 cursor-pointer inline-flex items-center gap-2 transition-all hover:bg-eco-hover hover:-translate-y-0.5 hover:shadow-lg hover:shadow-eco-green/35 active:scale-95 whitespace-nowrap">
-          <Send size={18} /> Subscribe
+        <button type="submit" className="btn-primary text-xs px-5 py-2.5 whitespace-nowrap">
+          <Send size={12} /> Subscribe
         </button>
       </form>
+      <p className="text-[10px] text-text-muted mt-3">No spam. Unsubscribe anytime.</p>
     </motion.div>
   </section>
 );

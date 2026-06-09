@@ -2,29 +2,25 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 const SustainabilityCta = () => (
-  <section className="relative overflow-hidden py-[60px] px-[5%] text-white">
-    <div className="absolute inset-0 z-0">
-      <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&q=80&w=1920" alt="Forest Path" className="w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/80 to-forest-deep/75" />
-    </div>
+  <section className="section-spacing bg-white px-6 md:px-8">
     <motion.div
-      className="max-w-[900px] mx-auto text-center relative z-10"
-      initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      className="container-max bg-[#0F2921] rounded-lg p-8 md:p-12 text-center relative overflow-hidden"
+      initial={{ opacity: 0, y: 15 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 0.5 }}
     >
-      <h2 className="font-heading text-[clamp(2rem,3.5vw,3rem)] font-extrabold text-white leading-tight tracking-tight mb-3">
+      <h2 className="text-2xl md:text-3xl font-semibold text-white leading-tight mb-4 max-w-[680px] mx-auto">
         Ready to Start Your Sustainability Journey?
       </h2>
-      <p className="text-base text-white/70 leading-relaxed max-w-[700px] mx-auto mb-6">
+      <p className="text-xs md:text-sm text-slate-300 leading-relaxed max-w-[540px] mx-auto mb-8">
         Join hundreds of forward-thinking companies using CarbonSync to drive real environmental change.
       </p>
-      <div className="flex flex-wrap justify-center gap-4">
-        <button className="bg-eco-green text-white border-none rounded-full font-bold text-base px-9 py-4 cursor-pointer inline-flex items-center gap-2 transition-all hover:bg-eco-hover hover:-translate-y-0.5 hover:shadow-lg hover:shadow-eco-green/35 active:scale-95">
-          Get Started Now
+      <div className="flex flex-wrap justify-center gap-3 w-full sm:w-auto">
+        <button className="bg-white text-[#0F2921] border border-white hover:bg-slate-100 font-medium rounded px-5 py-2.5 text-xs transition-all flex items-center gap-1.5 justify-center">
+          Get Started Now <ArrowRight size={14} />
         </button>
-        <button className="bg-white/12 backdrop-blur-md border border-white/30 text-white rounded-full font-bold text-base px-9 py-4 cursor-pointer inline-flex items-center gap-2 transition-all hover:bg-white/20 hover:-translate-y-0.5">
+        <button className="bg-transparent border border-white/30 text-white hover:bg-white/10 font-medium rounded px-5 py-2.5 text-xs transition-all justify-center">
           Request a Demo
         </button>
       </div>

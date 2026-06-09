@@ -10,11 +10,10 @@ import ImpactBenefits from './components/ImpactBenefits';
 import Analytics from './components/Analytics';
 import Ecosystem from './components/Ecosystem';
 import Dashboard from './components/Dashboard';
-import Testimonials from './components/Testimonials';
 import SustainabilityCta from './components/SustainabilityCta';
 import Faq from './components/Faq';
 import ContactCta from './components/ContactCta';
-import Newsletter from './components/Newsletter';
+
 import Footer from './components/Footer';
 
 function App() {
@@ -36,7 +35,7 @@ function App() {
   };
 
   return (
-    <div className="font-body text-text-dark bg-beige-soft overflow-x-hidden">
+    <div className="font-body text-text-secondary bg-bg-primary overflow-x-hidden relative">
       <Header isScrolled={isScrolled} handleNavClick={handleNavClick} />
       <Hero />
       <About />
@@ -48,11 +47,10 @@ function App() {
       <Analytics />
       <Ecosystem />
       <Dashboard />
-      <Testimonials />
       <SustainabilityCta />
       <Faq />
       <ContactCta />
-      <Newsletter />
+
       <Footer />
     </div>
   );

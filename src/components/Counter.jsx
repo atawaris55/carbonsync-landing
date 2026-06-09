@@ -28,8 +28,8 @@ const Counter = ({ end, suffix = '', label }) => {
   }, [end]);
 
   return (
-    <div ref={ref} className="bg-beige-soft p-6 rounded-2xl text-center border border-black/5">
-      <div className="font-heading text-4xl font-extrabold text-forest-mid mb-2">
+    <div ref={ref} className="glass-card p-6 text-center">
+      <div className="font-heading text-4xl font-extrabold gradient-text mb-2">
         {count.toLocaleString()}{suffix}
       </div>
       <div className="text-xs font-bold uppercase tracking-widest text-text-muted">
